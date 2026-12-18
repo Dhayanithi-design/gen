@@ -1,0 +1,27 @@
+
+import pandas as pd
+
+students = pd.read_csv("students.csv")
+
+
+def build_email(student):
+    if student["Marks"] >= 80:
+        remark = "Excellent work."
+    elif student["Marks"] >= 60:
+        remark = "Good progress."
+    else:
+        remark = "Please meet me for extra support."
+
+    subject = f"Your {student['Department']} result"
+    body = (f"Dear {student['Name']},\n\n"
+            f"You scored {student['Marks']} in {student['Department']}. {remark}\n\n"
+            "Regards,\nTrainer")
+    return subject, body
+
+
+for _, st in students.iterrows():
+    subject, body = build_email(st)
+    print("TO:", st["Email"])
+    print("SUBJECT:", subject)
+    print(body)
+    print("-" * 40)
